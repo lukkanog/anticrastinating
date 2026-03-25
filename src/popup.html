@@ -12,35 +12,44 @@
   <header class="main-header">
     <h1 class="title">anticrastinating.</h1>
   </header>
+
   <div class="add">
     <h2 class="subtitle">add website to limit</h2>
     <form id="websiteForm" class="form">
-      <!-- <label for="website" class="input-label">Route:</label> -->
-      <input type="text" id="website" class="input-field" placeholder="Route (e.g instagram.com)" required >
-      <!-- <label for="timeLimit" class="input-label">Time Limit (minutes):</label> -->
-      <input type="number" id="timeLimit" class="input-field" placeholder="Time limit (in minutes)" required>
+      <input type="text" id="website" class="input-field" placeholder="Route (e.g instagram.com)" required>
+      <input type="number" id="timeLimit" class="input-field" placeholder="Time limit (in minutes)" required min="1">
       <button type="submit" class="submit-button">+</button>
     </form>
   </div>
+
   <span class="divider"></span>
+
   <div id="websiteList" class="website-list">
-      <h2 class="subtitle">current monitored routes</h2>
-      <ul id="websiteListItems" class="website-list-items">
-      <!-- <li class="route-item">
-        <div class="icon-and-name">
-          <img src="https://www.google.com/s2/favicons?domain=instagram.com" class="website-icon">
-          <span class="website-name">instagram.com</span>
-        </div>
-          <span class="website-time-limit">30 minutes</span>
-        <button class="remove-button">
-          <span class="material-symbols-outlined">
-            delete
-            </span>
-        </button>
-      </li> -->
-    </ul>
+    <h2 class="subtitle">current monitored routes</h2>
+    <ul id="websiteListItems" class="website-list-items"></ul>
   </div>
-  <script src="popup.js"></script>
+
+  <span class="divider"></span>
+
+  <div class="preferences">
+    <h2 class="subtitle">preferences</h2>
+    <div class="toggle-list">
+      <label class="toggle-item">
+        <span>Grayscale mode</span>
+        <input type="checkbox" id="prefGrayscale">
+      </label>
+      <label class="toggle-item">
+        <span>Intent-based access</span>
+        <input type="checkbox" id="prefIntentAccess">
+      </label>
+      <label class="toggle-item">
+        <span>Dopamine reduction</span>
+        <input type="checkbox" id="prefDopamineReduction">
+      </label>
+    </div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
 </body>
 
 </html>

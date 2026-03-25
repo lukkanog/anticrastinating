@@ -1,15 +1,28 @@
 {
   "manifest_version": 3,
   "name": "Anticrastinating",
-  "version": "1.0",
-  "description": "A Chrome extension to limit time spent on specific websites.",
-  "permissions": ["tabs", "history", "storage"],
+  "version": "2.0",
+  "description": "Prevent procrastination and doomscrolling with behavioral detection and intentional friction.",
+  "permissions": ["tabs", "storage", "scripting"],
   "action": {
     "default_popup": "src/popup.html"
   },
   "background": {
-    "service_worker": "src/background.js"
+    "service_worker": "src/background.js",
+    "type": "module"
   },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "src/content/doomscrollDetector.js",
+        "src/content/interventionManager.js",
+        "src/content/dopamineReducer.js",
+        "src/content/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
   "icons": {
     "128": "assets/logo-128.png"
   }

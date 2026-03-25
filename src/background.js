@@ -1,98 +1,185 @@
-const cycleIntervalInMs = 5000;
+import { getWebsites, updateWebsite, getPreferences, isUrlMonitored, initDefaultWebsites } from "./storage.js";
+import { isToday } from "./dateUtils.js";
+import { CYCLE_INTERVAL_MS, INTERVENTION_LEVELS } from "./config.js";
+import { recordTabOpen, isTabSpamming } from "./tabTracker.js";
+import { updateBadge } from "./timeAwareness.js";
+import { checkIntentDeviation } from "./intentMonitor.js";
 
-const verificationInterval = setInterval(async () => {
-  const currentRoute = await getCurrentRoute();
-  console.log(currentRoute);
+let currentDoomscrollScore = 0;
 
-  if (!currentRoute) {
+// --- Init defaults on install ---
+
+chrome.runtime.onInstalled.addListener(() => {
+  initDefaultWebsites();
+});
+
+// --- Main monitoring loop ---
+
+setInterval(async () => {
+  const url = await getActiveTabUrl();
+  if (!url) return;
+
+  const websites = await getWebsites();
+
+  if (!isUrlMonitored(url, websites)) {
+    await updateBadge(null);
     return;
   }
 
-  const limitedRoutes = await getLimitedRoutes();
-  console.log(limitedRoutes);
+  await updateBadge(url);
 
-  if (!limitedRoutes) {
+  const matchedRoutes = websites.filter(entry => url.includes(entry.website));
+  if (matchedRoutes.length === 0) return;
+
+  for (const route of matchedRoutes) {
+    await trackTime(route);
+  }
+
+  await handleIntentCheck(url);
+}, CYCLE_INTERVAL_MS);
+
+// --- Tab velocity detection ---
+
+chrome.tabs.onCreated.addListener(() => {
+  recordTabOpen();
+
+  if (isTabSpamming()) {
+    redirectToBreathePage(null, null);
+  }
+});
+
+// --- Message handling from content scripts ---
+
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  switch (message.type) {
+    case "DOOMSCROLL_UPDATE":
+      handleDoomscrollUpdate(message.score, sender.tab);
+      break;
+
+    case "GET_CONTENT_SETTINGS":
+      sendContentSettings(sender.tab);
+      break;
+  }
+});
+
+// --- Core functions ---
+
+async function getActiveTabUrl() {
+  const tabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+  return tabs[0]?.url ?? null;
+}
+
+async function trackTime(route) {
+  const timeSpent = isToday(route.lastVisited) ? route.timeSpent : 0;
+  const newTimeSpent = timeSpent + CYCLE_INTERVAL_MS;
+  const timeLimitMs = route.timeLimit * 60 * 1000;
+
+  console.log(`Tracking time for ${route.website}: ${newTimeSpent / 1000}s spent`);
+
+  await updateWebsite(route.website, {
+    timeSpent: newTimeSpent,
+    lastVisited: Date.now(),
+  });
+
+  if (newTimeSpent >= timeLimitMs) {
+    chrome.tabs.update({ url: chrome.runtime.getURL("src/blocked.html") });
+  }
+}
+
+// --- Doomscroll + Intervention ---
+
+async function handleDoomscrollUpdate(score, tab) {
+  if (!tab?.url) return;
+
+  const websites = await getWebsites();
+  if (!isUrlMonitored(tab.url, websites)) return;
+
+  currentDoomscrollScore = score;
+  const level = getInterventionLevel(score);
+
+  if (level === 5) {
+    redirectToBreathePage(tab.url, extractDomain(tab.url));
     return;
   }
 
-  const matchedRoutes = await getRouteLimits(currentRoute);
-  console.log(matchedRoutes);
-
-  if (!matchedRoutes) {
-    return;
+  if (tab.id) {
+    chrome.tabs.sendMessage(tab.id, {
+      type: "SET_INTERVENTION_LEVEL",
+      level,
+    }).catch(() => {});
   }
-
-  await updateRoutes(matchedRoutes);
-}, cycleIntervalInMs);
-
-async function updateRoutes(routes) {
-  routes.forEach(async route => {
-    console.log(await updateRouteTimeSpent(route));
-  });
 }
 
-async function updateRouteTimeSpent(route) {
-  await new Promise(resolve => {
-    chrome.storage.local.get("websites", function (data) {
-      const websites = data.websites || [];
-      const websiteIndex = websites.findIndex(website => website.website === route.website);
-      
-      console.log(route)
-      console.log(websiteIndex)
-
-      const lastVisit = websites[websiteIndex]?.lastVisited 
-
-      if (!lastVisit || !isDateFromToday(lastVisit)) {
-        websites[websiteIndex].timeSpent = 0;
-      }
-      
-      websites[websiteIndex].lastVisited = Date.now();
-      websites[websiteIndex].timeSpent += cycleIntervalInMs;
-
-      if (websites[websiteIndex].timeSpent >= route.timeLimit * 60 * 1000) {
-        console.log(`You have reached your time limit for ${route.website}`);
-        chrome.tabs.update({ url: "src/blocked.html" });
-      }
-      
-      chrome.storage.local.set({ websites }, function () {
-        resolve();
-      });
-    });
-  });
+function getInterventionLevel(score) {
+  let result = 0;
+  for (const { level, threshold } of INTERVENTION_LEVELS) {
+    if (score >= threshold) result = level;
+  }
+  return result;
 }
 
-async function getCurrentRoute() {
-  const tabs = await new Promise(resolve => {
-    chrome.tabs.query({ active: true, lastFocusedWindow: true }, tabs => {
-      resolve(tabs);
-    });
-  });
-  
-  const url = tabs[0]?.url;
-  return url;
+// --- Intent monitoring ---
+
+async function handleIntentCheck(url) {
+  const prefs = await getPreferences();
+  if (!prefs.intentAccessEnabled) return;
+
+  const result = await checkIntentDeviation(url, currentDoomscrollScore);
+  if (!result) return;
+
+  if (result.action === "redirect_breathe") {
+    redirectToBreathePage(url, result.domain);
+  } else if (result.action === "warn") {
+    const tabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+    if (tabs[0]?.id) {
+      chrome.tabs.sendMessage(tabs[0].id, {
+        type: "SET_INTERVENTION_LEVEL",
+        level: 2,
+      }).catch(() => {});
+    }
+  }
 }
 
-async function getLimitedRoutes() {
-  const websites = await new Promise(resolve => {
-    chrome.storage.local.get("websites", function (data) {
-      resolve(data.websites);
-    });
-  });
-  
-  return websites;
+// --- Content script settings ---
+
+async function sendContentSettings(tab) {
+  if (!tab?.id || !tab?.url) return;
+
+  const websites = await getWebsites();
+  const monitored = isUrlMonitored(tab.url, websites);
+
+  // Tell content script whether this site is monitored
+  chrome.tabs.sendMessage(tab.id, {
+    type: "SITE_STATUS",
+    monitored,
+  }).catch(() => {});
+
+  if (!monitored) return;
+
+  const prefs = await getPreferences();
+
+  if (prefs.dopamineReductionEnabled || prefs.grayscaleEnabled) {
+    chrome.tabs.sendMessage(tab.id, {
+      type: "ENABLE_DOPAMINE_REDUCTION",
+      grayscale: prefs.grayscaleEnabled,
+    }).catch(() => {});
+  }
 }
 
-const getRouteLimits = async route => {
-  const limitedRoutes = await getLimitedRoutes();
-  const matchedRoutes = limitedRoutes.filter(limitedRoute => route.includes(limitedRoute.website));
-  return matchedRoutes;
+// --- Helpers ---
+
+function redirectToBreathePage(url, domain) {
+  const breatheUrl = chrome.runtime.getURL("src/breathe.html");
+  const params = new URLSearchParams();
+  if (url) params.set("url", url);
+  if (domain) params.set("domain", domain);
+  chrome.tabs.update({ url: `${breatheUrl}?${params}` });
 }
 
-const isDateFromToday = date => {
-  const today = new Date();
-  const dateFromToday = new Date(date);
-
-  return today.getDate() === dateFromToday.getDate() 
-    && today.getMonth() === dateFromToday.getMonth() 
-    && today.getFullYear() === dateFromToday.getFullYear();
+function extractDomain(url) {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return null;
+  }
 }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Take a breath</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="breathe.css">
+</head>
+
+<body class="centered-content breathe-body">
+  <header class="main-header">
+    <h1 class="title">anticrastinating.</h1>
+  </header>
+
+  <main class="breathe-main">
+    <div class="breathe-circle" id="breatheCircle"></div>
+    <p class="breathe-prompt" id="breathePrompt">Is this intentional?</p>
+
+    <div class="breathe-intent" id="intentSection" style="display: none;">
+      <label for="intentInput" class="breathe-label">What are you here for?</label>
+      <input type="text" id="intentInput" class="input-field breathe-input" placeholder="e.g. Check a specific video, read an article...">
+    </div>
+
+    <button class="submit-button breathe-continue" id="continueBtn" disabled>
+      Wait <span id="countdown">5</span>s...
+    </button>
+  </main>
+
+  <script type="module" src="breathe.js"></script>
+</body>
+
+</html>

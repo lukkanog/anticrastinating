@@ -1,96 +1,90 @@
-document.addEventListener("DOMContentLoaded", async function () {
-  const form = document.getElementById("websiteForm");
+import { getWebsites, addWebsite, removeWebsite, getPreferences, savePreferences } from "./storage.js";
+import { isToday } from "./dateUtils.js";
+import { FAVICON_URL } from "./config.js";
 
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-    const website = document.getElementById("website").value;
-    const timeLimit = parseInt(document.getElementById("timeLimit").value);
-
-    chrome.storage.local.get("websites", function (data) {
-      const websites = data.websites || [];
-      websites.push({ website, timeLimit });
-      chrome.storage.local.set({ websites }, async function () {
-        alert("Website and time limit added successfully!");
-
-        
-        const parent = document.getElementById('websiteListItems');
-        parent.innerHTML = '';
-
-        const websites = await getLimitedRoutes();
-
-        websites.forEach(website => {
-          createRouteItem(website.website, website.timeLimit);
-        });
-      });
-    });
-  });
-
-  const websites = await getLimitedRoutes();
-
-  websites.forEach(website => {
-    createRouteItem(website.website, website.timeLimit);
-  });
+document.addEventListener("DOMContentLoaded", async () => {
+  initForm();
+  initPreferences();
+  await renderWebsiteList();
 });
 
+// --- Form: add websites ---
 
-async function getLimitedRoutes() {
-  const websites = await new Promise(resolve => {
-    chrome.storage.local.get("websites", function (data) {
-      resolve(data.websites);
-    });
+function initForm() {
+  const form = document.getElementById("websiteForm");
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const websiteInput = document.getElementById("website");
+    const timeLimitInput = document.getElementById("timeLimit");
+    const website = websiteInput.value.trim();
+    const timeLimit = parseInt(timeLimitInput.value, 10);
+
+    if (!website || timeLimit <= 0) return;
+
+    await addWebsite(website, timeLimit);
+    form.reset();
+    await renderWebsiteList();
   });
-
-  return websites;
 }
 
-function createRouteItem(websiteName, timeLimit) {
-  const li = document.createElement('li');
-  const div = document.createElement('div');
-  const img = document.createElement('img');
-  const websiteNameSpan = document.createElement('span');
-  const timeLimitSpan = document.createElement('span');
-  const button = document.createElement('button');
-  const deleteSpan = document.createElement('span');
+// --- Website list ---
 
-  li.className = 'route-item';
-  div.className = 'icon-and-name';
-  img.src = `https://www.google.com/s2/favicons?domain=${websiteName}`;
-  img.className = 'website-icon';
-  websiteNameSpan.className = 'website-name';
-  websiteNameSpan.textContent = websiteName;
-  timeLimitSpan.className = 'website-time-limit';
-  timeLimitSpan.textContent = `${timeLimit} minutes`;
-  button.className = 'remove-button';
-  deleteSpan.className = 'material-symbols-outlined';
-  deleteSpan.textContent = 'delete';
+async function renderWebsiteList() {
+  const list = document.getElementById("websiteListItems");
+  list.innerHTML = "";
 
-  div.appendChild(img);
-  div.appendChild(websiteNameSpan);
-  li.appendChild(div);
-  li.appendChild(timeLimitSpan);
-  li.appendChild(button);
-  button.appendChild(deleteSpan);
+  const websites = await getWebsites();
 
-  button.addEventListener('click', async function () {
-    await removeRouteLimit(websiteName);
+  for (const entry of websites) {
+    list.appendChild(createRouteItem(entry));
+  }
+}
+
+function createRouteItem({ website, timeLimit, timeSpent, lastVisited }) {
+  const li = document.createElement("li");
+  li.className = "route-item";
+
+  const minutesUsed = isToday(lastVisited) ? Math.floor((timeSpent || 0) / 60000) : 0;
+
+  li.innerHTML = `
+    <div class="icon-and-name">
+      <img src="${FAVICON_URL}${encodeURIComponent(website)}" class="website-icon">
+      <span class="website-name">${website}</span>
+    </div>
+    <span class="website-time-spent">${minutesUsed}m</span>
+    <span class="website-time-limit">${timeLimit}m</span>
+    <button class="remove-button">
+      <span class="material-symbols-outlined">delete</span>
+    </button>
+  `;
+
+  li.querySelector(".remove-button").addEventListener("click", async () => {
+    await removeWebsite(website);
     li.remove();
   });
 
-  const parent = document.getElementById('websiteListItems');
-  parent.appendChild(li);
+  return li;
 }
 
-async function removeRouteLimit(websiteName) {
-  await new Promise(resolve => {
-    chrome.storage.local.get("websites", function (data) {
-      const websites = data.websites || [];
-      const websiteIndex = websites.findIndex(website => website.website === websiteName);
+// --- Preferences ---
 
-      websites.splice(websiteIndex, 1);
+async function initPreferences() {
+  const prefs = await getPreferences();
 
-      chrome.storage.local.set({ websites }, function () {
-        resolve();
-      });
+  const toggles = {
+    prefGrayscale: "grayscaleEnabled",
+    prefIntentAccess: "intentAccessEnabled",
+    prefDopamineReduction: "dopamineReductionEnabled",
+  };
+
+  for (const [elementId, prefKey] of Object.entries(toggles)) {
+    const checkbox = document.getElementById(elementId);
+    checkbox.checked = prefs[prefKey];
+
+    checkbox.addEventListener("change", () => {
+      savePreferences({ [prefKey]: checkbox.checked });
     });
-  });
+  }
 }
