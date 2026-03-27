@@ -1,0 +1,143 @@
+{
+  "extension_name": {
+    "message": "Anticrastinating"
+  },
+  "extension_description": {
+    "message": "Previene la procrastinación y el doomscrolling con detección de comportamiento y fricción intencional."
+  },
+
+  "app_title": {
+    "message": "anticrastinating."
+  },
+
+  "popup_title": {
+    "message": "Anticrastinating"
+  },
+  "popup_add_website": {
+    "message": "añadir sitio web a limitar"
+  },
+  "popup_route_placeholder": {
+    "message": "Ruta (ej. instagram.com)"
+  },
+  "popup_time_limit_placeholder": {
+    "message": "Límite de tiempo (en minutos)"
+  },
+  "popup_monitored_routes": {
+    "message": "rutas monitoreadas actualmente"
+  },
+  "popup_preferences": {
+    "message": "preferencias"
+  },
+  "popup_pref_grayscale": {
+    "message": "Modo escala de grises"
+  },
+  "popup_pref_intent_access": {
+    "message": "Acceso basado en intención"
+  },
+  "popup_pref_dopamine_reduction": {
+    "message": "Reducción de dopamina"
+  },
+  "popup_minutes": {
+    "message": "$MINUTES$m",
+    "placeholders": {
+      "minutes": { "content": "$1" }
+    }
+  },
+
+  "breathe_page_title": {
+    "message": "Respira"
+  },
+  "breathe_prompt": {
+    "message": "¿Es esto intencional?"
+  },
+  "breathe_type_label": {
+    "message": "Escribe esta frase para continuar:"
+  },
+  "breathe_typing_placeholder": {
+    "message": "Empieza a escribir..."
+  },
+  "breathe_wait_button": {
+    "message": "Espera $SECONDS$s...",
+    "placeholders": {
+      "seconds": { "content": "$1" }
+    }
+  },
+  "breathe_continue": {
+    "message": "Continuar"
+  },
+  "breathe_type_to_continue": {
+    "message": "Escribe la frase para continuar"
+  },
+
+  "breathe_sentence_1": {
+    "message": "Estoy abriendo esto porque realmente lo necesito ahora mismo."
+  },
+  "breathe_sentence_2": {
+    "message": "Tengo una razón clara para estar aquí y me mantendré en ella."
+  },
+  "breathe_sentence_3": {
+    "message": "Estoy visitando este sitio con un propósito específico en mente."
+  },
+  "breathe_sentence_4": {
+    "message": "Necesito esto ahora mismo y vale la pena mi tiempo."
+  },
+  "breathe_sentence_5": {
+    "message": "Esto es algo que genuinamente necesito hacer hoy."
+  },
+  "breathe_sentence_6": {
+    "message": "Estoy aquí porque esto me importa ahora mismo."
+  },
+  "breathe_sentence_7": {
+    "message": "Lo he pensado y realmente necesito abrir esto."
+  },
+  "breathe_sentence_8": {
+    "message": "Esto no es una distracción porque tengo una razón real para estar aquí."
+  },
+  "breathe_sentence_9": {
+    "message": "Estoy tomando una decisión consciente de invertir mi tiempo en esto."
+  },
+  "breathe_sentence_10": {
+    "message": "No estaría aquí si no lo necesitara de verdad."
+  },
+  "breathe_sentence_11": {
+    "message": "Estoy seguro de que este es el mejor uso de mi tiempo ahora mismo."
+  },
+  "breathe_sentence_12": {
+    "message": "Sé exactamente lo que necesito hacer aquí y haré solo eso."
+  },
+  "breathe_sentence_13": {
+    "message": "Esto es intencional y estoy listo para usar mi tiempo sabiamente."
+  },
+  "breathe_sentence_14": {
+    "message": "Estoy eligiendo esto a propósito porque es importante para mí."
+  },
+  "breathe_sentence_15": {
+    "message": "Tengo un plan para lo que haré aquí y cuándo me iré."
+  },
+
+  "blocked_page_title": {
+    "message": "Tu tiempo es valioso"
+  },
+  "blocked_message": {
+    "message": "Es suficiente de este sitio por hoy, amigo. Recuerda, tu tiempo es valioso y no vuelve."
+  },
+
+  "intervention_subtle_nudge": {
+    "message": "Estás desplazándote bastante rápido. ¿Todo bien?"
+  },
+  "intervention_gentle_warning": {
+    "message": "Oye, ve más despacio. Llevas un rato desplazándote."
+  },
+  "intervention_strong_warning": {
+    "message": "<strong>Ve más despacio.</strong> Has estado haciendo doomscrolling. Respira antes de continuar."
+  },
+  "intervention_overlay_title": {
+    "message": "Estás haciendo doomscrolling."
+  },
+  "intervention_overlay_subtitle": {
+    "message": "Tómate un momento. ¿Es así como quieres usar tu tiempo?"
+  },
+  "intervention_continue_button": {
+    "message": "Quiero continuar"
+  }
+}

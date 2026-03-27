@@ -2,7 +2,7 @@
 <html>
 
 <head>
-  <title>Anticrastinating</title>
+  <title data-i18n="popup_title">Anticrastinating</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
@@ -10,14 +10,14 @@
 
 <body>
   <header class="main-header">
-    <h1 class="title">anticrastinating.</h1>
+    <h1 class="title" data-i18n="app_title">anticrastinating.</h1>
   </header>
 
   <div class="add">
-    <h2 class="subtitle">add website to limit</h2>
+    <h2 class="subtitle" data-i18n="popup_add_website">add website to limit</h2>
     <form id="websiteForm" class="form">
-      <input type="text" id="website" class="input-field" placeholder="Route (e.g instagram.com)" required>
-      <input type="number" id="timeLimit" class="input-field" placeholder="Time limit (in minutes)" required min="1">
+      <input type="text" id="website" class="input-field" data-i18n-placeholder="popup_route_placeholder" placeholder="Route (e.g instagram.com)" required>
+      <input type="number" id="timeLimit" class="input-field" data-i18n-placeholder="popup_time_limit_placeholder" placeholder="Time limit (in minutes)" required min="1">
       <button type="submit" class="submit-button">+</button>
     </form>
   </div>
@@ -25,25 +25,25 @@
   <span class="divider"></span>
 
   <div id="websiteList" class="website-list">
-    <h2 class="subtitle">current monitored routes</h2>
+    <h2 class="subtitle" data-i18n="popup_monitored_routes">current monitored routes</h2>
     <ul id="websiteListItems" class="website-list-items"></ul>
   </div>
 
   <span class="divider"></span>
 
   <div class="preferences">
-    <h2 class="subtitle">preferences</h2>
+    <h2 class="subtitle" data-i18n="popup_preferences">preferences</h2>
     <div class="toggle-list">
       <label class="toggle-item">
-        <span>Grayscale mode</span>
+        <span data-i18n="popup_pref_grayscale">Grayscale mode</span>
         <input type="checkbox" id="prefGrayscale">
       </label>
       <label class="toggle-item">
-        <span>Intent-based access</span>
+        <span data-i18n="popup_pref_intent_access">Intent-based access</span>
         <input type="checkbox" id="prefIntentAccess">
       </label>
       <label class="toggle-item">
-        <span>Dopamine reduction</span>
+        <span data-i18n="popup_pref_dopamine_reduction">Dopamine reduction</span>
         <input type="checkbox" id="prefDopamineReduction">
       </label>
     </div>

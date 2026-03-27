@@ -2,7 +2,7 @@
 <html>
 
 <head>
-  <title>Your time is precious</title>
+  <title data-i18n="blocked_page_title">Your time is precious</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
@@ -10,12 +10,16 @@
 
 <body class="centered-content">
   <header class="main-header">
-    <h1 class="title">anticrastinating.</h1>
+    <h1 class="title" data-i18n="app_title">anticrastinating.</h1>
   </header>
   <main>
-    <p>That's enough of this site for today, my friend. Remember, your time is precious and it doesn't come back.</p>
+    <p data-i18n="blocked_message">That's enough of this site for today, my friend. Remember, your time is precious and it doesn't come back.</p>
   </main>
- 
+
+  <script type="module">
+    import { translatePage } from "./i18n.js";
+    translatePage();
+  </script>
 </body>
 
 </html>

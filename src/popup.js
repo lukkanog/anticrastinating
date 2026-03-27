@@ -1,8 +1,10 @@
 import { getWebsites, addWebsite, removeWebsite, getPreferences, savePreferences } from "./storage.js";
 import { isToday } from "./dateUtils.js";
 import { FAVICON_URL } from "./config.js";
+import { translatePage, msg } from "./i18n.js";
 
 document.addEventListener("DOMContentLoaded", async () => {
+  translatePage();
   initForm();
   initPreferences();
   await renderWebsiteList();
@@ -53,8 +55,8 @@ function createRouteItem({ website, timeLimit, timeSpent, lastVisited }) {
       <img src="${FAVICON_URL}${encodeURIComponent(website)}" class="website-icon">
       <span class="website-name">${website}</span>
     </div>
-    <span class="website-time-spent">${minutesUsed}m</span>
-    <span class="website-time-limit">${timeLimit}m</span>
+    <span class="website-time-spent">${msg("popup_minutes", [String(minutesUsed)])}</span>
+    <span class="website-time-limit">${msg("popup_minutes", [String(timeLimit)])}</span>
     <button class="remove-button">
       <span class="material-symbols-outlined">delete</span>
     </button>

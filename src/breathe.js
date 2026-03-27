@@ -1,8 +1,8 @@
 import { saveIntent, getPreferences } from "./storage.js";
 import { BREATHE_DELAY_SECONDS } from "./config.js";
+import { translatePage, msg } from "./i18n.js";
 
 const continueBtn = document.getElementById("continueBtn");
-const countdownSpan = document.getElementById("countdown");
 const intentSection = document.getElementById("intentSection");
 const typingSentence = document.getElementById("typingSentence");
 const typingInput = document.getElementById("typingInput");
@@ -13,35 +13,31 @@ const domain = params.get("domain");
 const reason = params.get("reason");
 const intentRequired = reason === "intent";
 
-const SENTENCES = [
-  "I am opening this because I really need to right now.",
-  "I have a clear reason to be here and I will stick to it.",
-  "I am visiting this site with a specific purpose in mind.",
-  "I need this right now and it is worth my time.",
-  "This is something I genuinely need to do today.",
-  "I am here because this matters to me right now.",
-  "I have thought about it and I truly need to open this.",
-  "This is not a distraction because I have a real reason to be here.",
-  "I am making a conscious choice to spend my time on this.",
-  "I would not be here if I did not actually need this.",
-  "I am confident this is the best use of my time right now.",
-  "I know exactly what I need to do here and I will do just that.",
-  "This is intentional and I am ready to use my time wisely.",
-  "I am choosing this on purpose because it is important to me.",
-  "I have a plan for what I will do here and when I will leave.",
-];
+const SENTENCE_COUNT = 15;
 
 let currentSentence = "";
 let typingComplete = false;
 
 init();
 
+function loadSentences() {
+  const sentences = [];
+  for (let i = 1; i <= SENTENCE_COUNT; i++) {
+    const s = msg(`breathe_sentence_${i}`);
+    if (s) sentences.push(s);
+  }
+  return sentences;
+}
+
 async function init() {
+  translatePage();
+
   const prefs = await getPreferences();
 
   if (prefs.intentAccessEnabled || intentRequired) {
     intentSection.style.display = "block";
-    currentSentence = SENTENCES[Math.floor(Math.random() * SENTENCES.length)];
+    const sentences = loadSentences();
+    currentSentence = sentences[Math.floor(Math.random() * sentences.length)];
     renderSentence("");
     typingInput.addEventListener("input", onTypingInput);
   }
@@ -85,11 +81,11 @@ function onTypingInput() {
 
 function startCountdown() {
   let remaining = BREATHE_DELAY_SECONDS;
-  countdownSpan.textContent = remaining;
+  continueBtn.textContent = msg("breathe_wait_button", [String(remaining)]);
 
   const timer = setInterval(() => {
     remaining--;
-    countdownSpan.textContent = remaining;
+    continueBtn.textContent = msg("breathe_wait_button", [String(remaining)]);
 
     if (remaining <= 0) {
       clearInterval(timer);
@@ -102,16 +98,16 @@ function updateContinueState() {
   if (!intentRequired) return;
   const canContinue = typingComplete;
   continueBtn.disabled = !canContinue;
-  continueBtn.textContent = canContinue ? "Continue" : "Type the sentence to continue";
+  continueBtn.textContent = canContinue ? msg("breathe_continue") : msg("breathe_type_to_continue");
 }
 
 function enableContinue() {
   if (intentRequired) {
-    continueBtn.textContent = typingComplete ? "Continue" : "Type the sentence to continue";
+    continueBtn.textContent = typingComplete ? msg("breathe_continue") : msg("breathe_type_to_continue");
     continueBtn.disabled = !typingComplete;
   } else {
     continueBtn.disabled = false;
-    continueBtn.textContent = "Continue";
+    continueBtn.textContent = msg("breathe_continue");
   }
 
   continueBtn.addEventListener("click", async () => {

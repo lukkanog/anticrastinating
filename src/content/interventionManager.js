@@ -64,7 +64,7 @@ const InterventionManager = (() => {
       text-align: center;
       opacity: 1;
     `;
-    el.textContent = "You're scrolling quite fast. Everything okay?";
+    el.textContent = chrome.i18n.getMessage("intervention_subtle_nudge");
 
     nudgeTimeout = setTimeout(() => {
       if (el.parentNode) el.style.opacity = "0";
@@ -81,7 +81,7 @@ const InterventionManager = (() => {
       text-align: center;
       font-size: 14px;
     `;
-    el.innerHTML = "Hey, slow down a bit. You've been scrolling for a while.";
+    el.innerHTML = chrome.i18n.getMessage("intervention_gentle_warning");
   }
 
   function showStrongWarning() {
@@ -94,9 +94,7 @@ const InterventionManager = (() => {
       text-align: center;
       font-size: 14px;
     `;
-    el.innerHTML = `
-      <strong>Slow down.</strong> You've been doomscrolling. Take a breath before continuing.
-    `;
+    el.innerHTML = chrome.i18n.getMessage("intervention_strong_warning");
   }
 
   function showClickToContinue() {
@@ -117,9 +115,9 @@ const InterventionManager = (() => {
       font-size: 18px;
     `;
     el.innerHTML = `
-      <p style="margin-bottom: 10px;">You're doomscrolling.</p>
+      <p style="margin-bottom: 10px;">${chrome.i18n.getMessage("intervention_overlay_title")}</p>
       <p style="margin-bottom: 24px; font-size: 14px; opacity: 0.8;">
-        Take a moment. Is this how you want to spend your time?
+        ${chrome.i18n.getMessage("intervention_overlay_subtitle")}
       </p>
       <button id="anticrastinating-continue" style="
         padding: 10px 30px;
@@ -130,7 +128,7 @@ const InterventionManager = (() => {
         cursor: pointer;
         border-radius: 4px;
         font-family: inherit;
-      ">I want to continue</button>
+      ">${chrome.i18n.getMessage("intervention_continue_button")}</button>
     `;
 
     document.getElementById("anticrastinating-continue")

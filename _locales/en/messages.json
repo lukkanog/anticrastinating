@@ -1,0 +1,186 @@
+{
+  "extension_name": {
+    "message": "Anticrastinating",
+    "description": "The name of the extension."
+  },
+  "extension_description": {
+    "message": "Prevent procrastination and doomscrolling with behavioral detection and intentional friction.",
+    "description": "Description of the extension."
+  },
+
+  "app_title": {
+    "message": "anticrastinating.",
+    "description": "Branding title shown in header."
+  },
+
+  "popup_title": {
+    "message": "Anticrastinating",
+    "description": "HTML page title for the popup."
+  },
+  "popup_add_website": {
+    "message": "add website to limit",
+    "description": "Subtitle above the add-website form."
+  },
+  "popup_route_placeholder": {
+    "message": "Route (e.g instagram.com)",
+    "description": "Placeholder for the website URL input."
+  },
+  "popup_time_limit_placeholder": {
+    "message": "Time limit (in minutes)",
+    "description": "Placeholder for the time limit input."
+  },
+  "popup_monitored_routes": {
+    "message": "current monitored routes",
+    "description": "Subtitle above monitored websites list."
+  },
+  "popup_preferences": {
+    "message": "preferences",
+    "description": "Subtitle above preferences section."
+  },
+  "popup_pref_grayscale": {
+    "message": "Grayscale mode",
+    "description": "Label for grayscale toggle."
+  },
+  "popup_pref_intent_access": {
+    "message": "Intent-based access",
+    "description": "Label for intent-based access toggle."
+  },
+  "popup_pref_dopamine_reduction": {
+    "message": "Dopamine reduction",
+    "description": "Label for dopamine reduction toggle."
+  },
+  "popup_minutes": {
+    "message": "$MINUTES$m",
+    "description": "Minutes display.",
+    "placeholders": {
+      "minutes": { "content": "$1", "example": "5" }
+    }
+  },
+
+  "breathe_page_title": {
+    "message": "Take a breath",
+    "description": "HTML page title for the breathe page."
+  },
+  "breathe_prompt": {
+    "message": "Is this intentional?",
+    "description": "Main prompt on the breathe page."
+  },
+  "breathe_type_label": {
+    "message": "Type this sentence to continue:",
+    "description": "Label above the typing test."
+  },
+  "breathe_typing_placeholder": {
+    "message": "Start typing...",
+    "description": "Placeholder in the typing input."
+  },
+  "breathe_wait_button": {
+    "message": "Wait $SECONDS$s...",
+    "description": "Button text during countdown.",
+    "placeholders": {
+      "seconds": { "content": "$1", "example": "5" }
+    }
+  },
+  "breathe_continue": {
+    "message": "Continue",
+    "description": "Button text after countdown."
+  },
+  "breathe_type_to_continue": {
+    "message": "Type the sentence to continue",
+    "description": "Button text when typing test incomplete."
+  },
+
+  "breathe_sentence_1": {
+    "message": "I am opening this because I really need to right now.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_2": {
+    "message": "I have a clear reason to be here and I will stick to it.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_3": {
+    "message": "I am visiting this site with a specific purpose in mind.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_4": {
+    "message": "I need this right now and it is worth my time.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_5": {
+    "message": "This is something I genuinely need to do today.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_6": {
+    "message": "I am here because this matters to me right now.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_7": {
+    "message": "I have thought about it and I truly need to open this.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_8": {
+    "message": "This is not a distraction because I have a real reason to be here.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_9": {
+    "message": "I am making a conscious choice to spend my time on this.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_10": {
+    "message": "I would not be here if I did not actually need this.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_11": {
+    "message": "I am confident this is the best use of my time right now.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_12": {
+    "message": "I know exactly what I need to do here and I will do just that.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_13": {
+    "message": "This is intentional and I am ready to use my time wisely.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_14": {
+    "message": "I am choosing this on purpose because it is important to me.",
+    "description": "Typing test affirmation sentence."
+  },
+  "breathe_sentence_15": {
+    "message": "I have a plan for what I will do here and when I will leave.",
+    "description": "Typing test affirmation sentence."
+  },
+
+  "blocked_page_title": {
+    "message": "Your time is precious",
+    "description": "HTML page title for the blocked page."
+  },
+  "blocked_message": {
+    "message": "That's enough of this site for today, my friend. Remember, your time is precious and it doesn't come back.",
+    "description": "Main message on the blocked page."
+  },
+
+  "intervention_subtle_nudge": {
+    "message": "You're scrolling quite fast. Everything okay?",
+    "description": "Level 1 intervention toast."
+  },
+  "intervention_gentle_warning": {
+    "message": "Hey, slow down a bit. You've been scrolling for a while.",
+    "description": "Level 2 intervention banner."
+  },
+  "intervention_strong_warning": {
+    "message": "<strong>Slow down.</strong> You've been doomscrolling. Take a breath before continuing.",
+    "description": "Level 3 intervention banner with HTML."
+  },
+  "intervention_overlay_title": {
+    "message": "You're doomscrolling.",
+    "description": "Level 4 overlay title."
+  },
+  "intervention_overlay_subtitle": {
+    "message": "Take a moment. Is this how you want to spend your time?",
+    "description": "Level 4 overlay subtitle."
+  },
+  "intervention_continue_button": {
+    "message": "I want to continue",
+    "description": "Level 4 overlay dismiss button."
+  }
+}
