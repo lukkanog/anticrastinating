@@ -1,6 +1,6 @@
-import { getWebsites, updateWebsite, getPreferences, isUrlMonitored, initDefaultWebsites } from "./storage.js";
+import { getWebsites, updateWebsite, getPreferences, isUrlMonitored, hasActiveIntent, initDefaultWebsites } from "./storage.js";
 import { isToday } from "./dateUtils.js";
-import { CYCLE_INTERVAL_MS, INTERVENTION_LEVELS } from "./config.js";
+import { CYCLE_INTERVAL_MS, INTERVENTION_LEVELS, INTENT_SESSION_DURATION_MS } from "./config.js";
 import { recordTabOpen, isTabSpamming } from "./tabTracker.js";
 import { updateBadge } from "./timeAwareness.js";
 import { checkIntentDeviation } from "./intentMonitor.js";
@@ -37,6 +37,30 @@ setInterval(async () => {
 
   await handleIntentCheck(url);
 }, CYCLE_INTERVAL_MS);
+
+// --- Intent-based access: intercept navigation to monitored sites ---
+
+chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
+  if (changeInfo.status !== "loading" || !tab.url) return;
+
+  // Skip extension pages and non-http URLs
+  if (!tab.url.startsWith("http")) return;
+
+  const prefs = await getPreferences();
+  if (!prefs.intentAccessEnabled) return;
+
+  const websites = await getWebsites();
+  if (!isUrlMonitored(tab.url, websites)) return;
+
+  const domain = extractDomain(tab.url);
+  if (!domain) return;
+
+  const hasIntent = await hasActiveIntent(domain, INTENT_SESSION_DURATION_MS);
+  if (hasIntent) return;
+
+  // No active intent — redirect to breathe page for intent capture
+  redirectToBreathePage(tab.url, domain, "intent");
+});
 
 // --- Tab velocity detection ---
 
@@ -168,11 +192,12 @@ async function sendContentSettings(tab) {
 
 // --- Helpers ---
 
-function redirectToBreathePage(url, domain) {
+function redirectToBreathePage(url, domain, reason) {
   const breatheUrl = chrome.runtime.getURL("src/breathe.html");
   const params = new URLSearchParams();
   if (url) params.set("url", url);
   if (domain) params.set("domain", domain);
+  if (reason) params.set("reason", reason);
   chrome.tabs.update({ url: `${breatheUrl}?${params}` });
 }
 

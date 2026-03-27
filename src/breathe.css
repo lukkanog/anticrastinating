@@ -47,11 +47,61 @@
 
 .breathe-intent {
   width: 100%;
-  max-width: 20rem;
+  max-width: 36rem;
 }
 
 .breathe-input {
   text-align: center;
+}
+
+.typing-test {
+  width: 100%;
+}
+
+.typing-sentence {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  letter-spacing: 0.03em;
+  color: #bbb;
+  margin-bottom: 1rem;
+  text-align: left;
+  user-select: none;
+}
+
+.typing-sentence .correct {
+  color: #222;
+}
+
+.typing-sentence .incorrect {
+  color: #d44;
+  text-decoration: underline;
+}
+
+.typing-sentence .cursor {
+  border-left: 2px solid #222;
+  animation: blink 1s step-end infinite;
+  margin-left: -1px;
+  padding-left: 1px;
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.typing-input {
+  width: 100%;
+  padding: 0.6rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1rem;
+  background: #eee;
+  border: 1px solid #ddd;
+  outline: none;
+  text-align: left;
+}
+
+.typing-input:focus {
+  border-color: #999;
 }
 
 .breathe-continue {

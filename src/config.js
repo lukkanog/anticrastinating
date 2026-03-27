@@ -30,6 +30,7 @@ export const BADGE_UPDATE_INTERVAL_MS = 5000;
 // Intent monitoring
 export const INTENT_CHECK_INTERVAL_MS = 30000;
 export const INTENT_DEVIATION_THRESHOLD = 3;
+export const INTENT_SESSION_DURATION_MS = 60 * 60 * 1000; // 1 hour
 
 // Dopamine reduction
 export const GRAYSCALE_INTENSITY = 100;

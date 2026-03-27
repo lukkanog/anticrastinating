@@ -92,6 +92,13 @@ export async function getIntent(domain) {
   return intents[domain] || null;
 }
 
+export async function hasActiveIntent(domain, sessionDurationMs) {
+  const intent = await getIntent(domain);
+  if (!intent || !intent.text) return false;
+  const elapsed = Date.now() - intent.timestamp;
+  return elapsed < sessionDurationMs;
+}
+
 export async function saveIntent(domain, intent) {
   const data = await chrome.storage.local.get(INTENT_KEY);
   const intents = data[INTENT_KEY] || {};

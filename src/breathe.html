@@ -17,8 +17,11 @@
     <p class="breathe-prompt" id="breathePrompt">Is this intentional?</p>
 
     <div class="breathe-intent" id="intentSection" style="display: none;">
-      <label for="intentInput" class="breathe-label">What are you here for?</label>
-      <input type="text" id="intentInput" class="input-field breathe-input" placeholder="e.g. Check a specific video, read an article...">
+      <label class="breathe-label">Type this sentence to continue:</label>
+      <div class="typing-test" id="typingTest">
+        <div class="typing-sentence" id="typingSentence"></div>
+        <input type="text" id="typingInput" class="typing-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Start typing...">
+      </div>
     </div>
 
     <button class="submit-button breathe-continue" id="continueBtn" disabled>
